@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    background-color: #FFFCF7;
+    color: #374151;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #FAFAF7; }
+  ::-webkit-scrollbar-thumb { background: #DCE4E2; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #A8DCD5; }
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .cb-btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full
+           bg-primary text-on-primary font-label text-label-lg
+           hover:bg-secondary transition-colors duration-state-change
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .cb-btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full
+           bg-surface-card text-primary border border-outline
+           font-label text-label-lg
+           hover:bg-primary-container transition-colors duration-state-change
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .cb-btn-danger {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full
+           bg-error-container text-on-error-container border border-error-container
+           font-label text-label-lg
+           hover:bg-error hover:text-on-error transition-colors duration-state-change
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .cb-btn-ghost {
+    @apply inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full
+           text-primary font-label text-label-md
+           hover:bg-primary-container transition-colors duration-state-change;
+  }
+  .cb-btn-icon {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-full
+           bg-surface-card border border-outline-variant text-deep-teal
+           hover:bg-primary-container transition-colors duration-state-change
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+  }
+
+  /* ── Cards ── */
+  .cb-card {
+    @apply bg-surface-card rounded-xl border border-outline-variant;
+    box-shadow: 0 10px 28px -6px rgba(52,94,90,0.08);
+  }
+  .cb-card-sm {
+    @apply bg-surface-card rounded-lg border border-outline-variant;
+    box-shadow: 0 2px 8px -2px rgba(52,94,90,0.06);
+  }
+
+  /* ── Inputs ── */
+  .cb-input {
+    @apply w-full px-4 py-2.5 rounded-DEFAULT bg-surface-low border border-outline
+           text-body-md text-on-surface placeholder-muted-grey
+           focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container
+           transition-colors duration-state-change;
+  }
+  .cb-select {
+    @apply w-full px-4 py-2.5 rounded-DEFAULT bg-surface-low border border-outline
+           text-body-md text-on-surface
+           focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container
+           transition-colors duration-state-change appearance-none;
+  }
+  .cb-label {
+    @apply block font-label text-label-lg text-on-surface-variant mb-1.5;
+  }
+  .cb-search {
+    @apply w-full pl-10 pr-4 py-2 rounded-full bg-surface-card border border-outline-variant
+           text-body-md text-on-surface placeholder-muted-grey
+           focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container
+           transition-colors duration-state-change;
+  }
+
+  /* ── Table ── */
+  .cb-th {
+    @apply px-4 py-3 text-left font-label text-label-md text-on-surface-variant whitespace-nowrap;
+  }
+  .cb-td {
+    @apply px-4 py-3 font-body text-body-md text-on-surface;
+  }
+  .cb-tr {
+    @apply border-b border-outline-variant hover:bg-surface-low transition-colors duration-state-change;
+  }
+
+  /* ── Badge ── */
+  .cb-badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-sm whitespace-nowrap;
+  }
+}
+
+/* ── Material Symbols fix ── */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-size: inherit;
+}
+
+/* ── cb-card-shadow utility ── */
+.cb-card-shadow {
+  box-shadow: 0 10px 28px -6px rgba(52,94,90,0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cb-float,
+  .animate-cb-drift { animation: none !important; }
+}
